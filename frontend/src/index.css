@@ -104,3 +104,44 @@ body {
 .login__form button:disabled {
   background: #46645f;
 }
+
+.site-header,
+.site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-header {
+  justify-content: space-between;
+  padding: 16px clamp(16px, 5vw, 48px);
+  background: white;
+  border-bottom: 1px solid #dce9e4;
+}
+
+.site-header a {
+  color: var(--teal);
+  text-underline-offset: 4px;
+}
+
+.site-header__brand {
+  font-size: 1.2rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-header button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--teal);
+  font: inherit;
+  cursor: pointer;
+}
+
+.workspace {
+  width: min(100% - 32px, 1080px);
+  margin: 40px auto;
+}
