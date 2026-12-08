@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { AuthContext } from './context/AuthContext.js';
 import NavBar from './components/NavBar.jsx';
@@ -6,7 +6,8 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import BookAppointmentPage from './pages/BookAppointmentPage.jsx';
 import MyAppointmentsPage from './pages/MyAppointmentsPage.jsx';
-import DoctorPanel from './pages/DoctorPanel.jsx';
+
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel.jsx'));
 
 export default function App() {
   const [session, setSession] = useState(null);
@@ -41,7 +42,14 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute requiredRole="doctor" />}>
-            <Route path="/doctor" element={<DoctorPanel />} />
+            <Route
+              path="/doctor"
+              element={
+                <Suspense fallback={<p className="workspace" role="status">Loading doctor tools…</p>}>
+                  <DoctorPanel />
+                </Suspense>
+              }
+            />
           </Route>
         </Routes>
       </BrowserRouter>

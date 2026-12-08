@@ -4,27 +4,22 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const User = require('./models/User');
-const Doctor = require('./models/Doctor');
 const { Appointment } = require('./models/Appointment');
 const authRoutes = require('./routes/authRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
-
+const doctorRoutes = require('./routes/doctorRoutes');
+const requestLogger = require('./middleware/requestLogger');
+require('./listeners/reminderListener');
 const app = express();
 const port = process.env.PORT || 5000;
 
+app.use(requestLogger);
 app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json());
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/appointments', appointmentRoutes);
-
-app.get('/api/v1/doctors', async (_req, res) => {
-  const doctors = await Doctor.find()
-    .select('name specialization consultationFee isAvailable')
-    .sort({ name: 1 });
-
-  res.json({ success: true, doctors });
-});
+app.use('/api/v1/doctors', doctorRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ success: false, message: 'Route not found.' });
@@ -38,9 +33,21 @@ app.use((error, _req, res, _next) => {
     });
   }
 
+  if (error.name === 'CastError') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid record ID.',
+    });
+  }
+
   if (error.name === 'ValidationError') {
     const messages = Object.values(error.errors).map((item) => item.message);
-    return res.status(400).json({ success: false, message: messages.join(' ') });
+
+    return res.status(400).json({
+      success: false,
+      message: messages.join(' '),
+      errors: messages,
+    });
   }
 
   if (error.type === 'entity.parse.failed') {

@@ -100,4 +100,42 @@ router.patch('/:id/cancel', authGuard, async (req, res) => {
   return res.json({ success: true, appointment: updatedAppointment });
 });
 
+const previousStatus = new Map([
+  ['checked-in', 'booked'],
+  ['in-consultation', 'checked-in'],
+  ['completed', 'in-consultation'],
+]);
+
+router.patch('/:id/status', authGuard, authorize('doctor'), async (req, res) => {
+  const { id } = req.params;
+  const nextStatus = req.body?.status;
+  const requiredStatus = previousStatus.get(nextStatus);
+
+  if (!requiredStatus) {
+    return res.status(400).json({
+      success: false,
+      message: 'Choose checked-in, in-consultation, or completed.',
+    });
+  }
+
+  const appointment = await Appointment.findOneAndUpdate(
+    { _id: id, status: requiredStatus },
+    { $set: { status: nextStatus } },
+    { returnDocument: 'after', runValidators: true },
+  );
+
+  if (appointment) {
+    return res.json({ success: true, appointment });
+  }
+
+  if (!(await Appointment.exists({ _id: id }))) {
+    return res.status(404).json({ success: false, message: 'Appointment not found.' });
+  }
+
+  return res.status(400).json({
+    success: false,
+    message: `An appointment must be ${requiredStatus} before it can move to ${nextStatus}.`,
+  });
+});
+
 module.exports = router;
