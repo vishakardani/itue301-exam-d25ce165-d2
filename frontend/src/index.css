@@ -145,3 +145,244 @@ body {
   width: min(100% - 32px, 1080px);
   margin: 40px auto;
 }
+
+.login__switch {
+  margin: 20px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.login__switch button {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.login__notice,
+.login__error {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.login__notice {
+  background: #e1f4ec;
+  color: #155745;
+}
+
+.login__error {
+  background: #fbe9e7;
+  color: #861d25;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.booking__fields,
+.booking__summary {
+  padding: clamp(20px, 4vw, 28px);
+  border: 1px solid #dce9e4;
+  border-radius: 20px;
+  background: white;
+}
+
+.booking__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.booking__doctor,
+.booking__fields > p {
+  grid-column: 1 / -1;
+}
+
+.booking__fields label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.booking__fields input,
+.booking__fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.booking__fields :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.booking__summary h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.booking__summary p {
+  color: var(--muted);
+}
+
+.booking__summary .booking__fee {
+  margin-bottom: 0;
+  color: var(--teal);
+  font-size: 1.35rem;
+  font-weight: 750;
+}
+
+@media (max-width: 720px) {
+  .booking,
+  .booking__fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.booking__submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--teal);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.booking__submit:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.booking__confirmation {
+  overflow-wrap: anywhere;
+}
+
+.appointments-heading,
+.appointment-card__header,
+.appointment-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.appointments-heading,
+.appointment-card__header {
+  justify-content: space-between;
+}
+
+.appointments-heading a {
+  color: var(--teal);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.appointment-filters {
+  margin: 8px 0 20px;
+}
+
+.appointment-filters label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.appointment-filters select,
+.appointment-card button {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.appointment-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #dce9e4;
+  border-radius: 18px;
+  background: white;
+}
+
+.appointment-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.appointment-card__number {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.appointment-pill {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.appointment-pill--video {
+  background: #eee8ff;
+  color: #533594;
+}
+
+.appointment-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.appointment-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.appointment-details dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+
+.appointment-card button {
+  color: #861d25;
+  cursor: pointer;
+}
+
+.appointment-card button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
